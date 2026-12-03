@@ -5,7 +5,7 @@
   unzip,
   util-linux,
   libusb1,
-  evdi,
+  linuxPackages,
   makeBinaryWrapper,
 }: let
   bins =
@@ -20,7 +20,7 @@
     stdenv.cc.cc
     util-linux
     libusb1
-    evdi
+    linuxPackages.evdi
   ];
 in
   stdenv.mkDerivation (finalAttrs: {
