@@ -9,7 +9,7 @@
   git-wip = pkgs.callPackage ./git-wip {};
   mutt2task = pkgs.callPackage ./mutt2task {};
 }
-// lib.optionalAttrs pkgs.stdenv.isLinux {
+// lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   # arch-test = pkgs.callPackage ./arch-test {};
   bst-to-lorry = pkgs.callPackage ./bst-to-lorry {};
   displaylink = pkgs.callPackage ./displaylink {};
