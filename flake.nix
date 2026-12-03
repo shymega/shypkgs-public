@@ -13,7 +13,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/*";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-master.url = "github:NixOS/nixpkgs?ref=master";
     nixfigs-helpers = {
       url = "github:shymega/nixfigs-helpers";
