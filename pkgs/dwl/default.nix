@@ -15,13 +15,13 @@
 })
 .overrideAttrs
 (finalAttrs: prevAttrs: {
-  version = "0.8";
+  version = "0.9";
   src = pkgs.fetchFromGitea {
     domain = "codeberg.org";
     owner = "dwl";
     repo = "dwl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
+    hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
   };
   buildInputs =
     prevAttrs.buildInputs or [];
