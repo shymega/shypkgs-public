@@ -1,0 +1,35 @@
+diff -ru a/drm/msdisp_drm_fb.c b/drm/msdisp_drm_fb.c
+--- a/drm/msdisp_drm_fb.c
++++ b/drm/msdisp_drm_fb.c
+@@ -367,7 +367,7 @@
+ 		    sizes->surface_bpp);
+ 
+ 	format = drm_driver_legacy_fb_format(dev, sizes->surface_bpp, sizes->surface_depth);
+-#if KERNEL_VERSION(6, 18, 0) <= LINUX_VERSION_CODE
++#if KERNEL_VERSION(6, 19, 0) <= LINUX_VERSION_CODE
+ 	buffer = drm_client_buffer_create_dumb(client, sizes->surface_width,
+ 					       sizes->surface_height, format);
+ #else
+diff -ru a/drm/msdisp_drm_gem.c b/drm/msdisp_drm_gem.c
+--- a/drm/msdisp_drm_gem.c
++++ b/drm/msdisp_drm_gem.c
+@@ -468,8 +468,8 @@
+ 	struct drm_gem_object *obj;
+ 	int ret = 0;
+ 
+-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
+-	/* struct_mutex was removed from drm_device in 7.0; GEM has internal locking */
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 18, 0)
++	/* struct_mutex was removed from drm_device before 6.18; GEM has internal locking */
+ 	mutex_lock(&dev->struct_mutex);
+ #endif
+ 	obj = drm_gem_object_lookup(file, handle);
+@@ -492,7 +492,7 @@
+  out:
+ 	drm_gem_object_put(&gobj->base);
+  unlock:
+-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 18, 0)
+ 	mutex_unlock(&dev->struct_mutex);
+ #endif
+ 	return ret;
