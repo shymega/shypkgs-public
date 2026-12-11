@@ -122,11 +122,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796937257,
+        "lastModified": 1797030919,
         "narHash": "sha256-W/yHAGYAjmXt3okMZ11OXdXn1z+HGjJyO+ndxAUd4rU=",
         "owner": "shymega",
         "repo": "nixfigs-helpers",
-        "rev": "677744ec711c122acee1e4dd8f90106cf04c3624",
+        "rev": "868bbd2e5ee843a77f410e007dcb753c3439b224",
         "type": "github"
       },
       "original": {
@@ -153,11 +153,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797030224,
-        "narHash": "sha256-LY9uq2Ju4VgsvHID4Z1ume7KoeikRheqzq9Dpgrpw9M=",
+        "lastModified": 1797030534,
+        "narHash": "sha256-AT7JvZfYrRJFkUcCpvIlYt1OtKT28FwLJiTYJdp8JQU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "2997624cff19852e29ac52b4e0a84e286070dbe8",
+        "rev": "17b72d3ffe0b1a3c19ee5cc501c450b03702acd4",
         "type": "github"
       },
       "original": {
