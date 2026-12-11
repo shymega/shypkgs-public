@@ -122,11 +122,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796936779,
+        "lastModified": 1796937257,
         "narHash": "sha256-W/yHAGYAjmXt3okMZ11OXdXn1z+HGjJyO+ndxAUd4rU=",
         "owner": "shymega",
         "repo": "nixfigs-helpers",
-        "rev": "799d0e3404badf1ead7e1cf3d6b55af631a817e0",
+        "rev": "677744ec711c122acee1e4dd8f90106cf04c3624",
         "type": "github"
       },
       "original": {
