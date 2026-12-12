@@ -1,0 +1,57 @@
+name: "Update packages"
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}--${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      attrs: ${{ steps.list.outputs.attrs }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@main
+      - id: list
+        run: |
+          # shellcheck disable=SC2016 # ${n} is Nix, not shell
+          echo "attrs=$(nix eval --json .#packages.x86_64-linux --apply 'ps: builtins.filter (n: ps.${n} ? updateScript) (builtins.attrNames ps)')" >> "$GITHUB_OUTPUT"
+  update:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        attr: ${{ fromJSON(needs.list.outputs.attrs) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@main
+      - run: .github/scripts/run-update-script.sh "${{ matrix.attr }}"
+      - id: changed
+        run: |
+          if ! git diff --quiet; then
+            echo "version=$(nix eval --raw '.#packages.x86_64-linux."${{ matrix.attr }}".version')" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changed.outputs.version
+        run: nix build --impure --no-link '.#packages.x86_64-linux."${{ matrix.attr }}"' -L
+        env:
+          NIXPKGS_ALLOW_UNFREE: 1
+      - if: steps.changed.outputs.version
+        uses: peter-evans/create-pull-request@v8
+        id: cpr
+        with:
+          commit-message: "chore(${{ matrix.attr }}): update to ${{ steps.changed.outputs.version }}"
+          title: "chore(${{ matrix.attr }}): update to ${{ steps.changed.outputs.version }}"
+          branch: update/${{ matrix.attr }}
+          delete-branch: true
+          add-paths: pkgs/**
+          assignees: shymega
+      - if: steps.cpr.outputs.pull-request-number
+        run: gh pr merge --auto --merge "${{ steps.cpr.outputs.pull-request-number }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
