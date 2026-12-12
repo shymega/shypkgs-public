@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  nix-update-script,
   buildPPC64 ? false,
   buildArm64 ? true,
   buildM68k ? false,
@@ -66,6 +67,8 @@ in
     in [
       "ARCHS=${trim makeTargetArchs}"
     ];
+
+    passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
 
     meta = {
       maintainers = with lib.maintainers; [shymega];

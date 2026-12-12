@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kernel,
   kernelModuleMakeFlags,
+  nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ms9133";
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   enableParallelBuilding = true;
+
+  passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
 
   meta = {
     description = "Kernel DRM driver for MacroSilicon MS9132/MS9133 USB 3.0 display controllers";
