@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kernel,
   kernelModuleMakeFlags,
+  nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "mct-t6";
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   enableParallelBuilding = true;
+
+  passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
 
   meta = {
     description = "Kernel DRM driver for MCT Trigger 6 USB display adapters and docks";
