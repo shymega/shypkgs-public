@@ -46,5 +46,11 @@ in
 
     patches = [];
 
+    passthru =
+      (oldAttrs.passthru or {})
+      // {
+        updateScript = pkgs.nix-update-script {extraArgs = ["--flake" "--version=branch"];};
+      };
+
     inherit (oldAttrs) postInstall;
   })

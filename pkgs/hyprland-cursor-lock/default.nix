@@ -3,6 +3,7 @@
   hyprland,
   fetchFromGitLab,
   rustPlatform,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hyprland-cursor-lock";
@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-qQJOi2AZfKAl+JCDUQniSh0c1aH9ofM8Jrg54bqIvQo=";
+
+  passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
 
   meta = with lib; {
     maintainers = with maintainers; [shymega];

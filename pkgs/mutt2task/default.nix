@@ -3,6 +3,7 @@
   mutt,
   fetchFromGitHub,
   python3Packages,
+  nix-update-script,
 }: let
   pname = "mutt2task";
   version = "unstable";
@@ -19,6 +20,8 @@ in
       };
 
       installPhase = "install -Dm755 ./mutt2task.py $out/bin/mutt2task";
+
+      passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
 
       meta = with lib; {
         maintainers = with maintainers; [shymega];
