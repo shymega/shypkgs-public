@@ -2,8 +2,9 @@
 #! nix-shell -i bash -p curl jq unzip gnused gnugrep nix
 set -euo pipefail
 
-root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-default_nix="$root/default.nix"
+# Run from the repo root: as a passthru.updateScript this file lives in the
+# Nix store, so it can't locate default.nix relative to itself.
+default_nix="pkgs/displaylink/default.nix"
 apt_packages_url="https://www.synaptics.com/sites/default/files/Ubuntu/dists/stable/non-free/binary-amd64/Packages"
 
 # The Synaptics download page is versioned per Ubuntu release (e.g.
