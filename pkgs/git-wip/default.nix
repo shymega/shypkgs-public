@@ -3,6 +3,7 @@
   git,
   fetchFromGitHub,
   stdenv,
+  nix-update-script,
   wipPrefix ? null,
 }: let
   inherit (stdenv) mkDerivation;
@@ -32,6 +33,9 @@ in
       mkdir -p $out/bin
       install -m755 -t$out/bin git-wip
     '';
+
+    passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
+
     meta = with lib; {
       maintainers = with maintainers; [shymega];
       mainProgram = finalAttrs.pname;
