@@ -26,6 +26,11 @@
   buildInputs =
     prevAttrs.buildInputs or [];
   patches = (prevAttrs.patches or []) ++ patches;
+  passthru =
+    (prevAttrs.passthru or {})
+    // {
+      updateScript = pkgs.nix-update-script {extraArgs = ["--flake"];};
+    };
   postPatch = let
     configFile = ./config.def.h;
   in ''
