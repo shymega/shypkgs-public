@@ -3,6 +3,7 @@
   fetchFromGitLab,
   python3Packages,
   buildstream,
+  nix-update-script,
 }: let
   inherit (python3Packages) buildPythonApplication;
 in
@@ -27,6 +28,8 @@ in
       buildstream
       python3Packages.pyyaml
     ];
+
+    passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
 
     meta = {
       maintainers = with lib.maintainers; [shymega];

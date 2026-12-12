@@ -3,6 +3,7 @@
   hyprland,
   fetchFromGitHub,
   stdenv,
+  nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyprscope";
@@ -21,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/bin
     install -Dm755 -t $out/bin hyprscope
   '';
+
+  passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
 
   meta = with lib; {
     maintainers = with maintainers; [shymega];
