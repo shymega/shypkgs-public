@@ -7,7 +7,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyprscope";
-  version = "unstable";
+  version = "0-unstable-2025-12-01";
 
   src = fetchFromGitHub {
     owner = "bajankristof";
