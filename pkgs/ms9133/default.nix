@@ -8,7 +8,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ms9133";
-  version = "3.1.8";
+  version = "3.1.9";
 
   # MacroSilicon's GPL DRM driver for the MS9132/MS9133/MS9135 USB 3.0
   # display controllers (345f:9132/9133/9135), patched for current kernels.
@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "bambinounos";
     repo = "ms91xx-linux-drm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zMYT1sammfbbo8gNS7m9TM3+SP8y0ZKGN+iFKsjH+ko=";
+    hash = "sha256-qqP7e2IJaToxn+9ZxKHpwvGi79aX1cG1mwnNSz+v7ec=";
   };
 
   # Upstream's version guards assume `struct_mutex` lasted until 7.0 and
