@@ -7,7 +7,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hyprland-cursor-lock";
-  version = "unstable";
+  version = "0-unstable-2025-08-20";
 
   src = fetchFromGitLab {
     domain = "gitlab.com";
