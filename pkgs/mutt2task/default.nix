@@ -6,7 +6,7 @@
   nix-update-script,
 }: let
   pname = "mutt2task";
-  version = "unstable";
+  version = "0-unstable-2026-05-24";
 in
   with python3Packages;
     buildPythonApplication rec {
@@ -15,8 +15,8 @@ in
       src = fetchFromGitHub {
         owner = "artur-shaik";
         repo = "mutt2task";
-        rev = "34d120f3d3e8f2153fbd7847335d474959dfa425";
-        hash = "sha256-wP39LJmCt446XwOtGaE/CYXP8zBNnsGrXx1JjEytlLc=";
+        rev = "7acdc487a92d0f0c1d9721b9e0b263936603c1cd";
+        hash = "sha256-E8vvGsphkjtVhKT8w9HRGTsA2/xtKfzz5+v2D62g4JU=";
       };
 
       installPhase = "install -Dm755 ./mutt2task.py $out/bin/mutt2task";
