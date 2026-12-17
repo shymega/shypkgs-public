@@ -13,8 +13,9 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-master.url = "github:NixOS/nixpkgs?ref=master";
+    nixfigs-pkgs.url = "github:shymega/nixfigs-pkgs";
+    nixpkgs.follows = "nixfigs-pkgs/nixpkgs";
+    nixpkgs-master.follows = "nixfigs-pkgs/nixpkgs-master";
     nixfigs-helpers = {
       url = "github:shymega/nixfigs-helpers";
       inputs.nixpkgs.follows = "nixpkgs";
