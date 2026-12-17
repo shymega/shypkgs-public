@@ -52,6 +52,6 @@ jobs:
           add-paths: pkgs/**
           assignees: shymega
       - if: steps.cpr.outputs.pull-request-number
-        run: gh pr merge --auto --merge "${{ steps.cpr.outputs.pull-request-number }}"
+        run: gh pr merge --merge "${{ steps.cpr.outputs.pull-request-number }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
