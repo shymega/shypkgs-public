@@ -19,6 +19,9 @@ in
       hash = "sha256-0Lldxz3aZ7BEY1yLDP5jUIxmP+h7CI23FSNHfN2o6HA=";
     };
 
+    # The updateScript sets a non-PEP 440 version (0-unstable-YYYY-MM-DD).
+    env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.0.0";
+
     build-system = with python3Packages; [
       setuptools
       setuptools-scm
