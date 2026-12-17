@@ -3,7 +3,6 @@
   git,
   fetchFromGitHub,
   stdenv,
-  nix-update-script,
   wipPrefix ? null,
 }: let
   inherit (stdenv) mkDerivation;
@@ -34,8 +33,8 @@ in
       install -m755 -t$out/bin git-wip
     '';
 
-    passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
-
+    # Pinned to the shell-script version; upstream rewrote git-wip in C++
+    # (v0.4), which we don't want, so there is no updateScript.
     meta = with lib; {
       maintainers = with maintainers; [shymega];
       mainProgram = finalAttrs.pname;
