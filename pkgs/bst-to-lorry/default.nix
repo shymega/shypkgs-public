@@ -9,14 +9,14 @@
 in
   buildPythonApplication rec {
     pname = "bst-to-lorry";
-    version = "1.0.0";
+    version = "0-unstable-2026-12-14";
     pyproject = true;
 
     src = fetchFromGitLab {
       owner = "CodethinkLabs/lorry";
       repo = "bst-to-lorry";
-      rev = "ae669801844572133557f882c885a12b366daca8";
-      hash = "sha256-0Lldxz3aZ7BEY1yLDP5jUIxmP+h7CI23FSNHfN2o6HA=";
+      rev = "6ca7144a7b5960341dd4537c6c0584ca8783a586";
+      hash = "sha256-+dEbkflINhRMLquVRtB+5Ua+yQybkXmyRx5ofNeMg7w=";
     };
 
     # The updateScript sets a non-PEP 440 version (0-unstable-YYYY-MM-DD).
