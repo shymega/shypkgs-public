@@ -20,6 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-coXlgFZq9/ffLOOJex9v+pAO42byxHFEyZupvXaxdA4=";
   };
 
+  # 7.4 replaced the CRTC `.reset` hook with `.atomic_create_state` and
+  # removed `drm_simple_encoder_init()`.
+  patches = [./fix-linux-7.4.patch];
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   makeFlags =
