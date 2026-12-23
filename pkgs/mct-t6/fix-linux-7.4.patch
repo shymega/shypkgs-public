@@ -1,0 +1,66 @@
+diff --git i/src/t6_compat.h w/src/t6_compat.h
+index 59180c5..37c329a 100644
+--- i/src/t6_compat.h
++++ w/src/t6_compat.h
+@@ -30,6 +30,16 @@
+ #define drm_atomic_state drm_atomic_commit
+ #endif
+ 
++/*
++ * 7.4 replaced the CRTC .reset hook with .atomic_create_state, which only
++ * allocates the initial state.
++ */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++#define T6_CRTC_RESET .atomic_create_state = drm_atomic_helper_crtc_create_state,
++#else
++#define T6_CRTC_RESET .reset = drm_atomic_helper_crtc_reset,
++#endif
++
+ /* --- fbdev emulation ---------------------------------------------------- */
+ 
+ /*
+diff --git i/src/t6_kms.c w/src/t6_kms.c
+index 0b795bc..a9e125a 100644
+--- i/src/t6_kms.c
++++ w/src/t6_kms.c
+@@ -23,6 +23,7 @@
+ #include <drm/drm_damage_helper.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_edid.h>
++#include <drm/drm_encoder.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_gem_atomic_helper.h>
+@@ -30,7 +31,6 @@
+ #include <drm/drm_modeset_helper_vtables.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+-#include <drm/drm_simple_kms_helper.h>
+ #include <drm/drm_vblank.h>
+ 
+ #include "t6_compat.h"
+@@ -538,8 +538,13 @@ static const struct drm_crtc_helper_funcs t6_crtc_helper_funcs = {
+ 	.atomic_flush = t6_crtc_atomic_flush,
+ };
+ 
++/* drm_simple_encoder_init() was removed in 7.4; this is what it did. */
++static const struct drm_encoder_funcs t6_encoder_funcs = {
++	.destroy = drm_encoder_cleanup,
++};
++
+ static const struct drm_crtc_funcs t6_crtc_funcs = {
+-	.reset = drm_atomic_helper_crtc_reset,
++	T6_CRTC_RESET
+ 	.destroy = drm_crtc_cleanup,
+ 	.set_config = drm_atomic_helper_set_config,
+ 	.page_flip = drm_atomic_helper_page_flip,
+@@ -612,7 +617,8 @@ static int t6_head_init(struct t6_head *head)
+ 	drm_crtc_helper_add(&head->crtc, &t6_crtc_helper_funcs);
+ 
+ 	t6_connector_type(head->link, &connector_type, &encoder_type);
+-	ret = drm_simple_encoder_init(drm, &head->encoder, encoder_type);
++	ret = drm_encoder_init(drm, &head->encoder, &t6_encoder_funcs,
++			       encoder_type, NULL);
+ 	if (ret)
+ 		return ret;
+ 	head->encoder.possible_crtcs = drm_crtc_mask(&head->crtc);
