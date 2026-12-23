@@ -1,0 +1,45 @@
+diff --git i/drm/msdisp_drm_fb.c w/drm/msdisp_drm_fb.c
+index e6161fe..f87cbe9 100644
+--- i/drm/msdisp_drm_fb.c
++++ w/drm/msdisp_drm_fb.c
+@@ -24,7 +24,12 @@
+ #endif
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_crtc_helper.h>
++/* drm_fb_helper.h became clients/drm_fbdev_helper.h in 7.4 */
++#if __has_include(<drm/clients/drm_fbdev_helper.h>)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
+ #include <drm/drm_fb_helper.h>
++#endif
+ #include <drm/drm_atomic.h>
+ #if KERNEL_VERSION(5, 0, 0) <= LINUX_VERSION_CODE || defined(EL8)
+ #include <drm/drm_damage_helper.h>
+diff --git i/drm/msdisp_drm_modeset.c w/drm/msdisp_drm_modeset.c
+index 0e9fa1b..a2aec53 100644
+--- i/drm/msdisp_drm_modeset.c
++++ w/drm/msdisp_drm_modeset.c
+@@ -263,7 +263,11 @@ static void msdisp_drm_disable_vblank(struct drm_crtc *crtc)
+ 
+ 
+ static const struct drm_crtc_funcs msdisp_drm_crtc_funcs = {
++#if KERNEL_VERSION(7, 4, 0) <= LINUX_VERSION_CODE
++	.atomic_create_state    = drm_atomic_helper_crtc_create_state,
++#else
+ 	.reset                  = drm_atomic_helper_crtc_reset,
++#endif
+ 	.destroy                = msdisp_drm_crtc_destroy,
+ 	.set_config             = drm_atomic_helper_set_config,
+ 	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
+@@ -598,7 +602,11 @@ static const struct drm_plane_funcs msdisp_drm_plane_funcs = {
+ 	.update_plane = drm_atomic_helper_update_plane,
+ 	.disable_plane = drm_atomic_helper_disable_plane,
+ 	.destroy = drm_plane_cleanup,
++#if KERNEL_VERSION(7, 4, 0) <= LINUX_VERSION_CODE
++	.atomic_create_state = drm_atomic_helper_plane_create_state,
++#else
+ 	.reset = drm_atomic_helper_plane_reset,
++#endif
+ 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
+ 	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
+ };

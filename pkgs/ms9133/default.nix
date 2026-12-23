@@ -19,9 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qqP7e2IJaToxn+9ZxKHpwvGi79aX1cG1mwnNSz+v7ec=";
   };
 
-  # Upstream's version guards assume `struct_mutex` lasted until 7.0 and
-  # `drm_client_buffer_create_dumb` landed in 6.18; neither holds on 6.18.
-  patches = [./fix-linux-6.18-guards.patch];
+  patches = [
+    # Upstream's version guards assume `struct_mutex` lasted until 7.0 and
+    # `drm_client_buffer_create_dumb` landed in 6.18; neither holds on 6.18.
+    ./fix-linux-6.18-guards.patch
+    # 7.4 replaced the CRTC/plane `.reset` hooks with `.atomic_create_state`
+    # and moved `drm_fb_helper.h` to `clients/drm_fbdev_helper.h`.
+    ./fix-linux-7.4.patch
+  ];
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
