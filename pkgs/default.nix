@@ -5,6 +5,7 @@
   ...
 }:
 {
+  cmc = pkgs.callPackage ./cmc {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
   mutt2task = pkgs.callPackage ./mutt2task {};
