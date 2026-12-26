@@ -96,6 +96,11 @@
       };
     }
     // {
-      overlays.default = _: prev: self.packages.${prev.stdenv.hostPlatform.system} or {};
+      # Built against the consumer's Nixpkgs; `packages` uses our own.
+      overlays.default = _: prev:
+        import ./pkgs {
+          inherit inputs;
+          pkgs = prev;
+        };
     };
 }
