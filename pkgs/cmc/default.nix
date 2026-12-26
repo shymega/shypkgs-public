@@ -21,6 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BJYXXyj3RmmKG6pficPbsqhDmBwcrHlvQhEK5Ptv1qo=";
   };
 
+  # Fix -l and -X crashing when ControlPath has no %h (e.g. %C).
+  patches = [./control-path-without-host.patch];
+
   nativeBuildInputs = [makeWrapper];
 
   dontBuild = true;

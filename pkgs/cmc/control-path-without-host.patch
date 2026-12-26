@@ -1,0 +1,94 @@
+diff --git i/cmc w/cmc
+index 3fdc080..b09799c 100755
+--- i/cmc
++++ w/cmc
+@@ -119,7 +119,7 @@ host_check_session() {
+     local _check _cmd _host _pid _socket _status
+     _host=${1}
+     _socket=${2:-}
+-    if _check=$(session_check "${_host}" || exit ${?})
++    if _check=$(session_check "${_host}" "${_socket}" || exit ${?})
+     then
+         echo "${WHT}${_host}${RST}"
+         _pid="${_check%)}"
+@@ -139,7 +139,7 @@ host_check_session() {
+             _socket="${_cmd#* }"
+             _socket="${_socket% *}"
+         fi
+-        _socket="${_socket/${HOME}/~}"
++        _socket="${_socket/#"${HOME}"/$'~'}"
+         echo "${DKG}socket:${RST} ${_socket}"
+     else
+         _es=${?}
+@@ -153,7 +153,23 @@ host_from_socket() {
+     # Extract host from socket name
+     local _host _hostname _socket
+     _socket="${1}"
+-    if [[ "${_socket}" =~ ${HOST_REGEX} ]]
++    if [[ "${CONTROL_PATH}" != *%h* ]]
++    then
++        # Socket name does not contain the host (ex. %C), so compare it with the
++        # ControlPath of each host in the SSH config
++        for _host in $(awk 'tolower($1) == "host" {
++                for (i = 2; i <= NF; i++) if ($i !~ /[*?!"]/) print $i
++            }' ${SSH_CONFIG})
++        do
++            if [[ "$(ssh -G "${_host}" 2>/dev/null \
++                | awk '$1 == "controlpath" {print $2}')" == "${_socket}" ]]
++            then
++                echo "${_host}"
++                return 0
++            fi
++        done
++        echo "${_socket##*/}"
++    elif [[ "${_socket}" =~ ${HOST_REGEX} ]]
+     then
+         _hostname="${BASH_REMATCH[1]}"
+         _hostname_keyword='^[[:space:]]*hostname[[:space:]]+'
+@@ -200,7 +216,8 @@ session_check() {
+     local _cmd _host _msg _pid _result _socket _start
+     _host="${1}"
+     _socket="${2:-}"
+-    _result="$(ssh -O check "${_host}" 2>&1 || exit ${?})" || _es="${?}"
++    _result="$(ssh ${_socket:+-S "${_socket}"} -O check "${_host}" 2>&1 \
++        || exit ${?})" || _es="${?}"
+     _result="$(strip_clean "${_result}")"
+     if (( ${_es:-0} != 0 ))
+     then
+@@ -232,7 +249,8 @@ session_exit() {
+     declare -i _es
+     local _host _result _socket
+     _host="${1}"
+-    if _result=$(session_check "${_host}" || exit ${?})
++    _socket="${2:-}"
++    if _result=$(session_check "${_host}" "${_socket}" || exit ${?})
+     then
+         : # success, no-op
+     else
+@@ -242,7 +260,7 @@ session_exit() {
+     fi
+     echo "${WHT}${_host}${RST}"
+     echo '  Closing ControlMaster connection'
+-    _result="$(ssh -O exit "${_host}" 2>&1)"
++    _result="$(ssh ${_socket:+-S "${_socket}"} -O exit "${_host}" 2>&1)"
+     _result=$(strip_clean "${_result}" || true)
+     echo "  ${_result}"
+ }
+@@ -263,7 +281,7 @@ session_all_exit() {
+             _estat=0
+             (( _i > 0 )) && echo
+             _host=$(host_from_socket "${_socket}")
+-            _result=$(session_exit "${_host}") || _estat=4
++            _result=$(session_exit "${_host}" "${_socket}") || _estat=4
+             (( _estat == 0 )) || _es="${_estat}"
+             if [[ "${_result}" == 'BREAK' ]]
+             then
+@@ -321,7 +339,7 @@ sockets_display() {
+         do
+             (( _i > 0 )) && echo
+             _host=$(host_from_socket "${_socket}")
+-            _result=$(host_check_session "${_host}" || exit ${?})
++            _result=$(host_check_session "${_host}" "${_socket}" || exit ${?})
+             _es=${?}
+             if [[ "${_result}" == 'BREAK' ]]
+             then
