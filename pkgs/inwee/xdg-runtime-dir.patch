@@ -1,0 +1,22 @@
+diff --git i/inwee w/inwee
+index cbfd479..c6b7794 100755
+--- i/inwee
++++ w/inwee
+@@ -62,12 +62,13 @@ main()
+             quit Cannot find specified FIFO path.
+         fi
+     else
+-        # Find FIFO pipe in ~/.weechat.
+-        for f in ~/.weechat/weechat_fifo*
++        # Find FIFO pipe in the XDG runtime directory (WeeChat >= 3.2) or
++        # ~/.weechat.
++        for f in "$XDG_RUNTIME_DIR"/weechat/weechat_fifo* ~/.weechat/weechat_fifo*
+         do
+-            if [ "$f" != ~/.weechat/weechat_fifo"*" ]
++            if [ -p "$f" ]
+             then
+-                debug_output Found FIFO socket in ~/.weechat.
++                debug_output Found FIFO socket: "$f"
+                 fifo="$f"
+                 break
+             fi

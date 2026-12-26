@@ -8,6 +8,7 @@
   cmc = pkgs.callPackage ./cmc {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
+  inwee = pkgs.callPackage ./inwee {};
   mutt2task = pkgs.callPackage ./mutt2task {};
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
