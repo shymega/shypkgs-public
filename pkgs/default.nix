@@ -5,6 +5,7 @@
   ...
 }:
 {
+  clustergit = pkgs.callPackage ./clustergit {};
   cmc = pkgs.callPackage ./cmc {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
