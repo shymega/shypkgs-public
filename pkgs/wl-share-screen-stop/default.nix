@@ -8,7 +8,7 @@
   inherit (lib) getExe getExe';
   swaymsg = getExe' sway "swaymsg";
 in
-  writeShellApplication rec {
+  writeShellApplication {
     name = "wl-screen-share-stop";
 
     text = ''

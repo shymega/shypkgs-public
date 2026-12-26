@@ -9,7 +9,7 @@
   inherit (lib) getExe getExe';
   swaymsg = getExe' sway "swaymsg";
 in
-  writeShellApplication rec {
+  writeShellApplication {
     name = "wl-screen-share";
 
     text = ''
@@ -50,6 +50,6 @@ in
     meta = {
       maintainers = with lib.maintainers; [shymega];
       inherit (wl-mirror.meta) platforms;
-      mainProgram = name;
+      mainProgram = "wl-screen-share";
     };
   }

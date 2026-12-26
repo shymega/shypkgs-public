@@ -5,7 +5,7 @@
 }: let
   inherit (lib) getExe;
 in
-  writeShellApplication rec {
+  writeShellApplication {
     name = "wm-menu";
     text = ''
       #!/bin/sh
@@ -16,7 +16,7 @@ in
     '';
 
     meta = {
-      mainProgram = name;
+      mainProgram = "wm-menu";
       inherit (rofi.meta) platforms;
     };
   }
