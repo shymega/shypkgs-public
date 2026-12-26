@@ -17,7 +17,6 @@
   bst-to-lorry = pkgs.callPackage ./bst-to-lorry {};
   displaylink = pkgs.callPackage ./displaylink {};
   dwl = pkgs.callPackage ./dwl {inherit inputs pkgs;};
-  hyprland-cursor-lock = pkgs.callPackage ./hyprland-cursor-lock {};
   hyprscope = pkgs.callPackage ./hyprscope {};
   is-net-metered = pkgs.callPackage ./is-net-metered {};
   isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
