@@ -20,6 +20,7 @@
   hyprland-cursor-lock = pkgs.callPackage ./hyprland-cursor-lock {};
   hyprscope = pkgs.callPackage ./hyprscope {};
   is-net-metered = pkgs.callPackage ./is-net-metered {};
+  isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
   wl-screen-share = pkgs.callPackage ./wl-share-screen {};
