@@ -4,7 +4,7 @@
 }: let
   inherit (pkgs) isync fetchgit;
 in
-  (isync.override {inherit withCyrusSaslXoauth2;}).overrideAttrs (oldAttrs: rec {
+  (isync.override {inherit withCyrusSaslXoauth2;}).overrideAttrs (finalAttrs: oldAttrs: {
     pname = "isync-exchange-patched";
     version = "1.5.0";
 
@@ -16,7 +16,7 @@ in
 
     preConfigure = ''
       touch ChangeLog
-      echo '${version}' > VERSION
+      echo '${finalAttrs.version}' > VERSION
       ./autogen.sh
     '';
 

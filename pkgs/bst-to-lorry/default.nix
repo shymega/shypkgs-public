@@ -7,7 +7,7 @@
 }: let
   inherit (python3Packages) buildPythonApplication;
 in
-  buildPythonApplication rec {
+  buildPythonApplication (finalAttrs: {
     pname = "bst-to-lorry";
     version = "1.0.0";
     pyproject = true;
@@ -37,6 +37,6 @@ in
     meta = {
       maintainers = with lib.maintainers; [shymega];
       inherit (buildstream.meta) platforms;
-      mainProgram = pname;
+      mainProgram = finalAttrs.pname;
     };
-  }
+  })
