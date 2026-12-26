@@ -17,6 +17,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-H43zVRwuUV9wH+vVA/VsqrFAbK51YlGL+VNKob9jcUU=";
   };
 
+  # Fix --relative crashing, errors exiting with 0, progress output in
+  # pipes, and blank lines in the ignore file excluding every repo.
+  patches = [./fixes.patch];
+
   installPhase = ''
     install -Dm755 -t $out/bin clustergit
   '';
@@ -33,6 +37,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     $out/bin/clustergit -n -d $HOME/repos | tee $HOME/out
     grep -E 'clean +: Clean' $HOME/out
     grep -E 'dirty +: Untracked files' $HOME/out
+    $out/bin/clustergit -n -R -d $HOME/repos | grep -E '^clean +: Clean'
+    [ "$($out/bin/clustergit -q -C -d $HOME/repos)" = 1 ]
+    if $out/bin/clustergit -d $HOME/repos/clean; then exit 1; fi
   '';
 
   passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch" "--version-regex=(0-unstable-.*)"];};

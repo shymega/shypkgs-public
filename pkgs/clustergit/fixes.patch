@@ -1,0 +1,94 @@
+diff --git i/clustergit w/clustergit
+index 49e2918..5ee8973 100755
+--- i/clustergit
++++ w/clustergit
+@@ -31,6 +31,9 @@ except ImportError:
+ flat_map = lambda f, xs: [y for ys in xs for y in f(ys)]
+ 
+ def clearline(msg: str = '') -> None:
++    # Keep progress output out of pipes and files
++    if not sys.stdout.isatty():
++        return
+     width = shutil.get_terminal_size().columns
+     sys.stdout.write('\r\033[2K' + msg[:width - 1])
+     sys.stdout.flush()
+@@ -315,11 +318,9 @@ def die_with_error(error: str = "Undefined Error!") -> None:
+ 
+ 
+ class GitDir:
+-    def __init__(self, path: str, options: argparse.Namespace) -> None:
++    def __init__(self, path: str, options: argparse.Namespace, root: str) -> None:
+         self.path = path
+-
+-        if options.relative:
+-            self.path = os.path.relpath(self.path, options.dirname)
++        self.label = os.path.relpath(path, root) if options.relative else path
+ 
+         self.dirty = None
+         self.msg_buffer = io.StringIO()
+@@ -339,8 +340,6 @@ class GitDir:
+         if options.verbose:
+             self.write_to_msg_buffer(out + "\n")
+ 
+-        if options.relative:
+-            self.path = os.path.relpath(self.path, options.dirname)
+         messages = []
+         clean = True
+         can_push = False
+@@ -480,7 +479,7 @@ class GitDir:
+                 messages.append(colorize(Colors.OKBLUE, "Checkout successful"))
+ 
+         if not options.count and messages:
+-            self.write_to_msg_buffer(self.path.ljust(options.align) + ": ")
++            self.write_to_msg_buffer(self.label.ljust(options.align) + ": ")
+             write_with_color(self.msg_buffer, ", ".join(messages) + "\n")
+ 
+         if options.verbose:
+@@ -506,7 +505,7 @@ class GitDir:
+         return self.msg_buffer.getvalue()
+ 
+ 
+-def scan(dirpath: str, dirnames: List[str], options: argparse.Namespace) -> List[GitDir]:
++def scan(dirpath: str, dirnames: List[str], options: argparse.Namespace, root: str) -> List[GitDir]:
+     """
+     Check the subdirectories of a single directory.
+     See if they are versioned in git and display the requested information.
+@@ -548,7 +547,7 @@ def scan(dirpath: str, dirnames: List[str], options: argparse.Namespace) -> List
+     # Filter directories and convert to paths
+     paths = [os.path.join(dirpath, dirname) for dirname in dirnames]
+ 
+-    git_dirs = [GitDir(path, options) for path in paths if dir_filter(path)]
++    git_dirs = [GitDir(path, options, root) for path in paths if dir_filter(path)]
+ 
+     return git_dirs
+ 
+@@ -619,7 +618,8 @@ def main(args: List[str]) -> None:
+             print(f'Reading global .clustergit-ignore file from {options.global_ignore_file}')
+             with open(options.global_ignore_file, 'r') as ignore_file:
+                 for line in ignore_file:
+-                    options.exclude.append(re.compile(line.strip()))
++                    if line.strip():
++                        options.exclude.append(re.compile(line.strip()))
+ 
+         git_dirs = []
+ 
+@@ -630,7 +630,7 @@ def main(args: List[str]) -> None:
+                 if options.exclude:
+                     dirs[:] = [d for d in dirs if not any([re.search(regex, os.path.join(path, d)) for regex in options.exclude])]
+ 
+-                git_dirs.extend(scan(dirpath=path, dirnames=dirs, options=options))
++                git_dirs.extend(scan(dirpath=path, dirnames=dirs, options=options, root=directory))
+                 if not options.recursive:
+                     break
+ 
+@@ -646,8 +646,9 @@ def main(args: List[str]) -> None:
+ 
+         if not options.quiet:
+             print("Done")
+-    except (KeyboardInterrupt, SystemExit):
++    except KeyboardInterrupt:
+         print("")
++        sys.exit(130)
+ 
+ 
+ if __name__ == '__main__':
