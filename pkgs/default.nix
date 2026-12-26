@@ -17,7 +17,6 @@
   bst-to-lorry = pkgs.callPackage ./bst-to-lorry {};
   displaylink = pkgs.callPackage ./displaylink {};
   dwl = pkgs.callPackage ./dwl {inherit inputs pkgs;};
-  hyprscope = pkgs.callPackage ./hyprscope {};
   is-net-metered = pkgs.callPackage ./is-net-metered {};
   isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
