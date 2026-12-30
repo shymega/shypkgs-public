@@ -4,6 +4,7 @@
   inwee,
   lib,
   symlinkJoin,
+  systemd,
   writeShellApplication,
   writers,
 }: let
@@ -24,6 +25,10 @@ in
         done
       '')
 
+      (script "current-tz" [curl] ''
+        curl -fsS -w '\n' https://ipapi.co/timezone
+      '')
+
       (script "dockip" [] ''
         docker inspect -f \
           "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" \
@@ -40,6 +45,11 @@ in
 
       (script "my-brightness" [brightnessctl] ''
         brightnessctl --quiet set "''${1:-56}%"
+      '')
+
+      (script "systemd-log" [systemd] ''
+        usage="usage: systemd-log <identifier> <message> <priority>"
+        echo "''${2:?$usage}" | systemd-cat --identifier="$1" --priority="''${3:?$usage}"
       '')
 
       (writers.writePython3Bin "pingen" {} ''
