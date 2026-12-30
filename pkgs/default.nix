@@ -31,6 +31,9 @@
   dwl = pkgs.callPackage ./dwl {inherit inputs pkgs;};
   is-net-metered = pkgs.callPackage ./is-net-metered {};
   isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
+  kanshi-wl-mirror = pkgs.callPackage ./kanshi-wl-mirror {
+    map-to-output = pkgs.callPackage ./map-to-output {};
+  };
   map-to-output = pkgs.callPackage ./map-to-output {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
