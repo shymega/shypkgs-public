@@ -29,6 +29,7 @@
   isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
+  systemd-email = pkgs.callPackage ./systemd-email {};
   wl-screen-share = pkgs.callPackage ./wl-share-screen {};
   wl-screen-share-stop = pkgs.callPackage ./wl-share-screen-stop {};
   wm-menu = pkgs.callPackage ./wm-menu {};
