@@ -40,6 +40,7 @@
     inwee = pkgs.callPackage ./inwee {};
   };
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
+  rofi-dmenu = pkgs.callPackage ./rofi-dmenu {};
   systemd-email = pkgs.callPackage ./systemd-email {};
   wl-screen-share = pkgs.callPackage ./wl-share-screen {};
   wl-screen-share-stop = pkgs.callPackage ./wl-share-screen-stop {};
