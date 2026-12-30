@@ -6,6 +6,7 @@
 }:
 {
   ansi-sh = pkgs.callPackage ./ansi-sh {};
+  chathistorysync = pkgs.callPackage ./chathistorysync {};
   clustergit = pkgs.callPackage ./clustergit {};
   cmc = pkgs.callPackage ./cmc {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
