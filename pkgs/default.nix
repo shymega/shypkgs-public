@@ -21,6 +21,7 @@
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   # arch-test = pkgs.callPackage ./arch-test {};
+  audio-chooser = pkgs.callPackage ./audio-chooser {};
   bst-to-lorry = pkgs.callPackage ./bst-to-lorry {};
   displaylink = pkgs.callPackage ./displaylink {};
   dwl = pkgs.callPackage ./dwl {inherit inputs pkgs;};
