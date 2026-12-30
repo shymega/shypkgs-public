@@ -13,6 +13,7 @@
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
   inwee = pkgs.callPackage ./inwee {};
+  matrix-sso-helper = pkgs.callPackage ./matrix-sso-helper {};
   mutt2task = pkgs.callPackage ./mutt2task {};
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
