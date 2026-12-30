@@ -4,7 +4,7 @@
   python3Packages,
   nix-update-script,
 }:
-python3Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (_finalAttrs: {
   pname = "matrix-sso-helper";
   version = "0.3.0-unstable-2023-07-23";
   pyproject = false;
