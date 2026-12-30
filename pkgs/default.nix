@@ -15,6 +15,7 @@
   git-wip = pkgs.callPackage ./git-wip {};
   inwee = pkgs.callPackage ./inwee {};
   matrix-sso-helper = pkgs.callPackage ./matrix-sso-helper {};
+  merge-dependabot = pkgs.callPackage ./merge-dependabot {};
   mutt2task = pkgs.callPackage ./mutt2task {};
   nix-search-fzf = pkgs.callPackage ./nix-search-fzf {};
   rail = pkgs.callPackage ./rail {};
