@@ -13,6 +13,7 @@
   dockcross = pkgs.callPackage ./dockcross {};
   dwr = pkgs.callPackage ./dwr {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
+  fix-mail-dates = pkgs.callPackage ./fix-mail-dates {};
   git-wip = pkgs.callPackage ./git-wip {};
   inwee = pkgs.callPackage ./inwee {};
   matrix-sso-helper = pkgs.callPackage ./matrix-sso-helper {};
