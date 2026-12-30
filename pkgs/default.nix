@@ -9,6 +9,7 @@
   chathistorysync = pkgs.callPackage ./chathistorysync {};
   clustergit = pkgs.callPackage ./clustergit {};
   cmc = pkgs.callPackage ./cmc {};
+  dockcross = pkgs.callPackage ./dockcross {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
   inwee = pkgs.callPackage ./inwee {};
