@@ -36,6 +36,9 @@
   };
   map-to-output = pkgs.callPackage ./map-to-output {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
+  misc-scripts = pkgs.callPackage ./misc-scripts {
+    inwee = pkgs.callPackage ./inwee {};
+  };
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
   systemd-email = pkgs.callPackage ./systemd-email {};
   wl-screen-share = pkgs.callPackage ./wl-share-screen {};
