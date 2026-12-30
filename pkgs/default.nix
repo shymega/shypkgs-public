@@ -10,6 +10,7 @@
   clustergit = pkgs.callPackage ./clustergit {};
   cmc = pkgs.callPackage ./cmc {};
   dockcross = pkgs.callPackage ./dockcross {};
+  dwr = pkgs.callPackage ./dwr {};
   email-gitsync = pkgs.callPackage ./email-gitsync {};
   git-wip = pkgs.callPackage ./git-wip {};
   inwee = pkgs.callPackage ./inwee {};
