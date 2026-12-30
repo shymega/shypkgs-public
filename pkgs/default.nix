@@ -15,6 +15,7 @@
   inwee = pkgs.callPackage ./inwee {};
   matrix-sso-helper = pkgs.callPackage ./matrix-sso-helper {};
   mutt2task = pkgs.callPackage ./mutt2task {};
+  nix-search-fzf = pkgs.callPackage ./nix-search-fzf {};
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   # arch-test = pkgs.callPackage ./arch-test {};
