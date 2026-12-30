@@ -16,6 +16,7 @@
   matrix-sso-helper = pkgs.callPackage ./matrix-sso-helper {};
   mutt2task = pkgs.callPackage ./mutt2task {};
   nix-search-fzf = pkgs.callPackage ./nix-search-fzf {};
+  split-appended-dtb = pkgs.callPackage ./split-appended-dtb {};
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   # arch-test = pkgs.callPackage ./arch-test {};
