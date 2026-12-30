@@ -42,6 +42,9 @@
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
   nm-scripts = pkgs.callPackage ./nm-scripts {};
   rofi-dmenu = pkgs.callPackage ./rofi-dmenu {};
+  socks-proxy = pkgs.callPackage ./socks-proxy {
+    nm-scripts = pkgs.callPackage ./nm-scripts {};
+  };
   systemd-email = pkgs.callPackage ./systemd-email {};
   wl-screen-share = pkgs.callPackage ./wl-share-screen {};
   wl-screen-share-stop = pkgs.callPackage ./wl-share-screen-stop {};
