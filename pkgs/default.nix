@@ -31,6 +31,7 @@
   dwl = pkgs.callPackage ./dwl {inherit inputs pkgs;};
   is-net-metered = pkgs.callPackage ./is-net-metered {};
   isync-exchange-patched = pkgs.callPackage ./isync-exchange-patched {};
+  map-to-output = pkgs.callPackage ./map-to-output {};
   mct-t6 = pkgs.linuxPackages.callPackage ./mct-t6 {};
   ms9133 = pkgs.linuxPackages.callPackage ./ms9133 {};
   systemd-email = pkgs.callPackage ./systemd-email {};
